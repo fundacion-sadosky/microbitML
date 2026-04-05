@@ -70,4 +70,35 @@ nav:
 
 plugins:
   - search:
-      lang: es
+      lang:
+        - es
+        - en
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: es
+          default: true
+          name: Español
+          build: true
+        - locale: en
+          name: English
+          build: true
+          nav_translations:
+            Inicio: Home
+            Framework: Framework
+            Actividades: Activities
+            Guías: Guides
+            Contribuir: Contribute
+            "Guía de uso de microbitml": "microbitml Usage Guide"
+            "Documentación técnica": "Technical Documentation"
+            "Descripción": "Description"
+            "Instalación Microbit-ClassQuiz": "Microbit-ClassQuiz Installation"
+            "Instalación ClassQuiz (servidor)": "ClassQuiz Installation (server)"
+            "Gmail SMTP": "Gmail SMTP"
+            "Configuración de roles y grupos": "Role and Group Configuration"
+            "Carga de firmware": "Firmware Loading"
+            "Para redactores/as": "For Writers"
+            "Para desarrolladores/as": "For Developers"
