@@ -5,7 +5,7 @@ description: Perceptrón distribuido con micro:bits — introducción a Machine 
 
 # mbPerceptron — Inteligencia Artificial con micro:bits
 
-Actividad educativa para BBC micro:bit basada en la biblioteca [microbitML](https://github.com/leandro-fs/microbitML).
+Actividad educativa para BBC micro:bit basada en la biblioteca [microbitML](https://github.com/fundacion-sadosky/microbitML).
 
 Esta actividad inspiró la creación del framework en 2024. Su nombre, `microbitML`, responde a que se pensó originalmente para explorar conceptos de Machine Learning en el aula. Complementa las funcionalidades de [Micro:bit CreateAI](https://createai.microbit.org/), pudiendo servir como introducción al tema "modelos de ML", para luego entrenar modelos con CreateAI.
 

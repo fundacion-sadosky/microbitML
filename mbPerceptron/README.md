@@ -1,6 +1,8 @@
+🌐 [English](README.en.md)
+
 # mbPerceptron — Inteligencia Artificial con micro:bits
 
-Actividad educativa para BBC micro:bit basada en la biblioteca [microbitML](https://github.com/leandro-fs/microbitML).
+Actividad educativa para BBC micro:bit basada en la biblioteca [microbitML](https://github.com/fundacion-sadosky/microbitML).
 
 
 Esta actividad inspiró la creación del framework en 2024. Su nombre, `microbitML`, responde a que se pensó originalmente para explorar conceptos de Machine Learning en el aula. Complementa las funcionalidades de [Micro:bit CreateAI](https://microbit.org/ai/), pudiendo servir como introducción a tema "modelos de ML", para luego entrenar modelos con CreateIA.

@@ -1,3 +1,5 @@
+🌐 [English](README.en.md)
+
 # Snake
 
 por Tomate Ruso

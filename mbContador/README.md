@@ -1,6 +1,8 @@
+🌐 [English](README.en.md)
+
 # mbContador — Contador Distribuido en Base N
 
-Actividad educativa para BBC micro:bit basada en la biblioteca [microbitML](https://github.com/leandro-fs/microbitML).
+Actividad educativa para BBC micro:bit basada en la biblioteca [microbitML](https://github.com/fundacion-sadosky/microbitML).
 
 ---
 
@@ -89,7 +91,7 @@ Si cambiás `base = 4`, el contador será en base 4. Si cambiás `numberLength =
 
 ## La biblioteca microbitML
 
-[microbitML](https://github.com/leandro-fs/microbitML) (`microbitml.py`) es la biblioteca que hace posible la comunicación entre micro:bits y la gestión de las actividades grupales. Provee dos clases principales:
+[microbitML](https://github.com/fundacion-sadosky/microbitML) (`microbitml.py`) es la biblioteca que hace posible la comunicación entre micro:bits y la gestión de las actividades grupales. Provee dos clases principales:
 
 ### `Radio` — Comunicación entre dispositivos
 

@@ -16,7 +16,7 @@ title: Contribuir (para desarrolladores/as)
 
 ```bash
 # Clonar el repositorio
-git clone https://github.com/leandro-fs/microbitML
+git clone https://github.com/fundacion-sadosky/microbitML
 cd microbitML
 
 # App de escritorio

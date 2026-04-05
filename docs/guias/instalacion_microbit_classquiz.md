@@ -62,7 +62,7 @@ sudo apt install python3.12 python3.12-venv python3-tk
 
 ```bash
 # Clonar el repositorio
-git clone https://github.com/leandro-fs/microbitML
+git clone https://github.com/fundacion-sadosky/microbitML
 cd microbitML/mbClassquiz/Interface_grafica
 
 # Crear entorno virtual

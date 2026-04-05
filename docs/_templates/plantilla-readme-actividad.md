@@ -1,3 +1,5 @@
+🌐 [English](plantilla-readme-actividad.en.md)
+
 ---
 title: mbNombreActividad
 description: Breve descripción de una línea
@@ -8,7 +10,7 @@ description: Breve descripción de una línea
 !!! note "Plantilla para nuevas actividades"
     Reemplazar todos los valores entre paréntesis y los nombres `mbNombreActividad` / `mbNombre` antes de usar.
 
-Actividad educativa para BBC micro:bit basada en la biblioteca [microbitML](https://github.com/leandro-fs/microbitML).
+Actividad educativa para BBC micro:bit basada en la biblioteca [microbitML](https://github.com/fundacion-sadosky/microbitML).
 
 ---
 

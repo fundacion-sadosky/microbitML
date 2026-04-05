@@ -5,7 +5,7 @@ description: Votación interactiva en el aula con micro:bits y ClassQuiz
 
 # mbClassquiz — Votación interactiva con micro:bits
 
-Actividad educativa para BBC micro:bit basada en la biblioteca [microbitML](https://github.com/leandro-fs/microbitML).
+Actividad educativa para BBC micro:bit basada en la biblioteca [microbitML](https://github.com/fundacion-sadosky/microbitML).
 
 ---
 

@@ -5,7 +5,7 @@ description: Contador distribuido en base N con micro:bits — práctica de sist
 
 # mbContador — Contador Distribuido en Base N
 
-Actividad educativa para BBC micro:bit basada en la biblioteca [microbitML](https://github.com/leandro-fs/microbitML).
+Actividad educativa para BBC micro:bit basada en la biblioteca [microbitML](https://github.com/fundacion-sadosky/microbitML).
 
 ---
 

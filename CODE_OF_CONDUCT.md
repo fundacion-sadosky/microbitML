@@ -1,3 +1,5 @@
+🌐 [English](CODE_OF_CONDUCT.en.md)
+
 # Código de Conducta — Contributor Covenant 2.1
 
 ## Nuestro compromiso

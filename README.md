@@ -1,3 +1,5 @@
+🌐 [English](README.en.md)
+
 # microbitML
 
 [Framework](https://es.wikipedia.org/wiki/Framework) educativo para actividades grupales con [BBC micro:bit](https://github.com/microbit-foundation/) y [MicroPython](https://python.microbit.org).
@@ -163,7 +165,5 @@ Este proyecto se distribuye sin garantía de ningún tipo, expresa o implícita.
 ---
 
 <p align="center">
-  <a href="https://www.fundacionsadosky.org.ar">Fundación Sadosky</a> &nbsp;·&nbsp;
-<a href="https://program.ar">Iniciativa program.ar</a> &nbsp;·&nbsp;
-  <a href="https://www.microbit.org">micro:bit</a>
+  <a href="https://www.fundacionsadosky.org.ar">Fundación Sadosky</a>
 </p>
