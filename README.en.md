@@ -72,6 +72,14 @@ Several micro:bits work together as a single counter in base N (configurable). E
 
 ---
 
+### mbQbell — The CHSH game: classical versus quantum
+
+→ [Full documentation](mbQbell/README.en.md)
+
+Five micro:bits per group: a referee and two teams playing the same game at once. The referee sends each player one bit, and a team wins if `x AND y == a XOR b`. The classical team chooses its bit with the buttons and cannot go above 75 %. The quantum team uses the buttons to choose the angle at which it measures a (simulated) pair of entangled qubits, and if it finds the strategy it reaches 85 %. It is Bell's inequality turned into a game, and the closing discussion is where the trick in the simulation lies.
+
+---
+
 ### mbSnake — Collaborative game
 
 → [Full documentation](mbSnake/README.en.md)
@@ -122,6 +130,7 @@ Initial contributors, in alphabetical order:
 | Alarcón Lasagno, Ramiro                                                                                          | Doc, SW                         |
 | Batlle, Leandro                                                                                                  | Doc, SW, original idea          |
 | Medel, Ricardo                                                                                                   | Licenses Doc, FLOSS, OSHW       |
+| Prakoso, Galih Laras | Inspiration for mbQbell (the CHSH game as angles) |
 | Ruso, Tomate                                                                                                     | mbSnake (original author)       |
 | Yamamoto, Fujio                                                                                                  | Framework inspiration           |
 

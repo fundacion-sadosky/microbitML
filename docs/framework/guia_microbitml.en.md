@@ -483,39 +483,42 @@ config.save()
 
 ### Interactive configuration mode — config_rg()
 
-Allows the student to change group and role using physical buttons while holding pin1. Very useful for configuring devices without connecting to a PC.
+Allows the student to change group and role using physical buttons while pin1 is connected to GND with a cable. Very useful for configuring devices without connecting to a PC.
+
+Since version 1.1.0, while the cable is connected the display **alternates role and group** (every `ms` milliseconds), and the configuration is **saved only once, when the cable is removed**, if something changed. Pin1 is read as a **digital input with pull-up** (disconnected 1, to GND 0), not with the touch sensor, which gives false positives on the hardware. To exit, the pin must stay high for `rebote` milliseconds in a row: a loose contact does not end configuration.
 
 ```python
-def show():
-    display.show(str(config.get('role')))
-    sleep(400)
-    display.show(str(config.get('grupo')))
-    sleep(400)
-
-# In the main loop:
-# If pin1 is touched: button A changes role, button B changes group
-if config.config_rg(pin1, button_a, button_b, show):
-    # Something changed, update radio
-    radio.configure(
-        group=config.get('grupo'),
-        role=config.get('role')
-    )
+# In the activity's configuration task:
+if config.en_config(pin1):
+    if config.config_rg(pin1, button_a, button_b):
+        # Something changed, update radio
+        radio.configure(
+            group=config.get('grupo'),
+            role=config.get('role')
+        )
+    # config_rg used the display: the activity has to redraw
 ```
 
 !!! tip
-    `config_rg()` saves automatically when it detects a change. Returns `True` if something was modified.
+    `config_rg()` blocks while the cable is connected (whoever configures is not using the activity) and returns `True` if something was modified. Presses made **before** connecting the cable do not count.
+
+!!! warning "Do not read pin1 directly"
+    To know whether the cable is connected, use `config.en_config(pin1)` and not `pin1.is_touched()` or `pin1.read_digital()`. `is_touched()` changes the pin mode and removes the pull-up; `en_config()` restores it on every read.
 
 **Signature:**
 ```python
-config.config_rg(pin, button_a, button_b, callback=None)
+config.en_config(pin)
+config.config_rg(pin, button_a, button_b, callback=None, ms=700, rebote=100)
 ```
 
 | Parameter  | Description                                      |
 |------------|--------------------------------------------------|
-| `pin`      | Pin that activates config mode (e.g.: `pin1`)   |
+| `pin`      | Pin that activates config mode (e.g. `pin1`), to GND with a cable |
 | `button_a` | Button to cycle role                             |
 | `button_b` | Button to cycle group                            |
-| `callback` | Optional function to execute after each change  |
+| `callback` | Optional function to run after each change (no longer needed to show role and group) |
+| `ms`       | How often role and group alternate on the display |
+| `rebote`   | Milliseconds of pin high to consider the cable removed |
 
 ---
 
@@ -554,4 +557,5 @@ radio.send("ID", device_id=True)
 | `config.save()` | Persist to flash after a `set()` |
 | `config.next_role()` | Advance to the next role (cyclic) |
 | `config.next_group()` | Advance to the next group (cyclic) |
+| `config.en_config(pin1)` | Is the configuration cable connected? |
 | `config.config_rg(...)` | Allow group/role change with buttons |

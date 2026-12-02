@@ -17,9 +17,9 @@ there is no space left"*.
 
 | | con comentarios | para flashear |
 |---|---|---|
-| `microbitml.py` | 8.065 | 7.199 |
-| `main.py` | 15.838 | 8.836 |
-| **total** | **23.903** | **16.035** |
+| `microbitml.py` | 9.615 | 7.852 |
+| `main.py` | 16.190 | 8.873 |
+| **total** | **25.805** | **16.725** |
 
 ## Cómo se regenera
 

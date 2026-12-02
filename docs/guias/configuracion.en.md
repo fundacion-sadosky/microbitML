@@ -27,7 +27,7 @@ Configuration is done exclusively with the micro:bit's **physical buttons**. It 
 
 ### Steps
 
-1. Connect Pin1 to GND with an alligator clip
+1. Connect Pin1 to GND with an alligator clip. Since `microbitml` 1.1.0, while the cable is connected the display **alternates the current role and group**.
 2. While Pin1 is connected to GND:
 
 | Action | Effect |
@@ -35,16 +35,21 @@ Configuration is done exclusively with the micro:bit's **physical buttons**. It 
 | Press **Button A** | Changes to the next role (A → B → C → ... → A) |
 | Press **Button B** | Changes to the next group (1 → 2 → ... → 9 → 1) |
 
-3. Disconnect the Pin1 cable to exit configuration mode
+3. Disconnect the Pin1 cable to exit configuration mode. **Only then is it saved**, if something changed.
+
+To view the configuration without modifying it, just connect the cable and remove it without pressing anything.
 
 !!! tip
-    To view the current configuration without modifying it, touch the **logo** (the golden face between the LEDs) on the micro:bit. The role will be shown first, then the group, on the LED display.
+    Some activities (mbContador, mbPerceptron, mbClassquiz) also show the configuration when the **logo** is touched (the golden face between the LEDs, micro:bit V2 only). mbQbell does not use the logo: on the hardware it gives false positives and left the display showing role and group all the time.
+
+!!! note "How the cable is read"
+    `microbitml` reads Pin1 as a **digital input with pull-up**: disconnected it reads 1, and with the cable to GND it reads 0. It does not use the touch sensor. A bouncing contact does not end configuration: the cable must be off for 100 ms in a row to exit.
 
 ---
 
 ## Persistence
 
-The configuration is automatically saved to the micro:bit's flash memory each time a value is modified. This means:
+The configuration is automatically saved to the micro:bit's flash memory when the Pin1 cable is disconnected, if any value was modified (in `microbitml` 1.0.0 it was saved on every button press). This means:
 
 - The configuration **survives** if power is disconnected or the micro:bit is restarted
 - The configuration **is lost** if new firmware (a .hex file) is flashed
@@ -63,6 +68,7 @@ Roles depend on the activity loaded on the micro:bit:
 | mbClassquiz | A, B, C, D, E, Z | Students (A-E) and hub (Z) |
 | mbContador | A, B, C, ... | Each role is a digit of the counter |
 | mbPerceptron | Z, A, B | Z is the axon, A and B are inputs |
+| mbQbell | R, A, B, C, D | R is the referee; A (Alice) and B (Bob) the quantum team; C (Carla) and D (Daniel) the classical team |
 | mbSnake | A, B | Players |
 
 ---

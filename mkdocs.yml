@@ -55,6 +55,8 @@ nav:
       - Descripción: actividades/mbcontador/README.md
     - mbPerceptron:
       - Descripción: actividades/mbperceptron/README.md
+    - mbQbell:
+      - Descripción: actividades/mbqbell/README.md
     - mbSnake:
       - Descripción: actividades/mbsnake/README.md
   - Guías:

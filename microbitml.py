@@ -1,11 +1,11 @@
 #
-# microbit-module: microbitml@1.0.0
+# microbit-module: microbitml@1.1.0
 #
 # ---
 # microbitml.py
 # Libreria de comunicacion radio para micro:bit
 
-from microbit import display, sleep
+from microbit import display, sleep, running_time
 import radio
 import machine
 
@@ -220,26 +220,56 @@ class ConfigManager:
         self.config['grupo'] = ((g - self.grupos_min + 1) % rango) + self.grupos_min
         return self.config['grupo']
 
-    # Modo configuracion: pin1 + botones A/B
-    def config_rg(self, p1, ba, bb, cb=None):
-        if not p1.is_touched():
+    # El pin de configuracion es DIGITAL con pull-up: suelto lee 1, con el
+    # cable a GND lee 0. No se usa is_touched(): el tactil da falsos
+    # positivos en el hardware. set_pull() en cada lectura, porque si el pin
+    # cambio de modo (alguien llamo is_touched(), por ejemplo), read_digital()
+    # lo vuelve a configurar con PULL_DOWN y leeria 0 para siempre.
+    def en_config(self, p1):
+        p1.set_pull(p1.PULL_UP)
+        return p1.read_digital() == 0
+
+    # Modo configuracion: mientras pin1 este a GND, la pantalla alterna rol
+    # y grupo, A cambia el rol y B el grupo. Graba en flash una sola vez, al
+    # soltar el cable, y solo si algo cambio. Al soltar espera `rebote` ms
+    # de pin en alto, para que un contacto flojo no corte la configuracion.
+    # Bloquea mientras dure: quien configura no esta usando la actividad.
+    def config_rg(self, p1, ba, bb, cb=None, ms=700, rebote=100):
+        if not self.en_config(p1):
             return False
-        sleep(200)
+        ba.was_pressed()        # lo apretado antes del cable no cuenta
+        bb.was_pressed()
         changed = False
-        while p1.is_touched():
+        desde = running_time()  # inicio del ciclo rol/grupo
+        alto = None             # desde cuando el pin esta en alto
+        visto = None
+        while True:
+            ahora = running_time()
+            if self.en_config(p1):
+                alto = None
+            elif alto is None:
+                alto = ahora
+            elif ahora - alto >= rebote:
+                break
             if ba.was_pressed():
                 self.next_role()
-                self.save()
                 changed = True
+                desde = ahora               # muestra el rol nuevo
                 if cb: cb()
-                while ba.is_pressed(): sleep(50)
             if bb.was_pressed():
                 self.next_group()
-                self.save()
                 changed = True
+                desde = ahora - ms          # muestra el grupo nuevo
                 if cb: cb()
-                while bb.is_pressed(): sleep(50)
-            sleep(50)
+            if (ahora - desde) // ms % 2:
+                texto = str(self.config['grupo'])
+            else:
+                texto = str(self.config['role'])
+            if texto != visto:
+                display.show(texto, wait=False)
+                visto = texto
+            sleep(20)
         display.clear()
-        sleep(200)
+        if changed:
+            self.save()
         return changed

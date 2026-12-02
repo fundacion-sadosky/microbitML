@@ -49,8 +49,8 @@ class PerceptronApp:
         display.show(Image(patron))
 
     def actualizar_valor(self, delta, peso=1):
-        # No actualizar si se esta tocando pin1 (modo configuracion)
-        if pin1.is_touched():
+        # No actualizar si el cable de pin1 esta a GND (modo configuracion)
+        if self.config.en_config(pin1):
             return
         valor = self.config.get('valor')
         if valor is None:
@@ -108,7 +108,7 @@ class PerceptronApp:
                 print("ERR:Z:{}".format(error))
 
     def cambiar_config(self):
-        # Mantener pin1 tocado + botones para cambiar rol y grupo
+        # Pin1 a GND con un cable + botones para cambiar rol y grupo
         if self.config.config_rg(pin1, button_a, button_b, self.mostrar_config):
             nuevo_grupo = self.config.get('grupo')
             self.radio.configure(group=nuevo_grupo, role=self.config.get('role'), channel=nuevo_grupo)
@@ -132,7 +132,7 @@ class PerceptronApp:
             sleep(500)
             self.mostrar_config()
         # Ejecutar comportamiento segun rol asignado
-        if not pin1.is_touched():
+        if not self.config.en_config(pin1):
             rol_actual = self.config.get('role')
             if rol_actual == 'A':
                 self.rol_a()

@@ -27,7 +27,7 @@ La configuración se realiza exclusivamente con los **botones físicos** del mic
 
 ### Pasos
 
-1. Conectar Pin1 a GND con un cable cocodrilo
+1. Conectar Pin1 a GND con un cable cocodrilo. Desde `microbitml` 1.1.0, mientras el cable esté puesto la pantalla **alterna el rol y el grupo** actuales.
 2. Mientras Pin1 está conectado a GND:
 
 | Acción | Efecto |
@@ -35,16 +35,21 @@ La configuración se realiza exclusivamente con los **botones físicos** del mic
 | Presionar **Botón A** | Cambia al siguiente rol (A → B → C → ... → A) |
 | Presionar **Botón B** | Cambia al siguiente grupo (1 → 2 → ... → 9 → 1) |
 
-3. Desconectar el cable de Pin1 para salir del modo configuración
+3. Desconectar el cable de Pin1 para salir del modo configuración. **Recién ahí se graba**, si algo cambió.
+
+Para ver la configuración sin modificarla alcanza con poner el cable y sacarlo sin apretar nada.
 
 !!! tip
-    Para ver la configuración actual sin modificarla, tocar el **logo** (la cara dorada entre los LEDs) del micro:bit. Se mostrará primero el rol y luego el grupo en la pantalla de LEDs.
+    Algunas actividades (mbContador, mbPerceptron, mbClassquiz) también muestran la configuración al tocar el **logo** (la cara dorada entre los LEDs, sólo en la micro:bit V2). mbQbell no usa el logo: en el hardware da falsos positivos y dejaba la pantalla mostrando rol y grupo todo el tiempo.
+
+!!! note "Cómo se lee el cable"
+    `microbitml` lee Pin1 como **entrada digital con pull-up**: suelto lee 1 y con el cable a GND lee 0. No usa el sensor táctil. Un contacto que rebota no corta la configuración: hay que soltar el cable 100 ms seguidos para salir.
 
 ---
 
 ## Persistencia
 
-La configuración se guarda automáticamente en la memoria flash del micro:bit cada vez que se modifica un valor. Esto significa que:
+La configuración se guarda automáticamente en la memoria flash del micro:bit al desconectar el cable de Pin1, si se modificó algún valor (en `microbitml` 1.0.0 se guardaba con cada botón). Esto significa que:
 
 - La configuración **sobrevive** si se desconecta la alimentación o se reinicia el micro:bit
 - La configuración **se pierde** si se flashea un nuevo firmware (archivo .hex)
@@ -63,6 +68,7 @@ Los roles dependen de la actividad cargada en el micro:bit:
 | mbClassquiz | A, B, C, D, E, Z | Estudiantes (A-E) y concentrador (Z) |
 | mbContador | A, B, C, ... | Cada rol es un dígito del contador |
 | mbPerceptron | Z, A, B | Z es el axón, A y B son entradas |
+| mbQbell | R, A, B, C, D | R es el árbitro; A (Alicia) y B (Beto) el equipo cuántico; C (Carla) y D (Daniel) el clásico |
 | mbSnake | A, B | Jugadores |
 
 ---

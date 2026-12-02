@@ -294,7 +294,7 @@ def bombear_radio(j):
 
 
 def leer_entradas(j):
-    if pin1.is_touched():
+    if config.en_config(pin1):
         return                      # los botones son de atender_config ahora
 
     a = button_a.was_pressed()

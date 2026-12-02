@@ -180,7 +180,7 @@ def bombear_radio(j):
             if yo['autoridad'] and j['estado'] != 'J':
                 reiniciar(j)
 def leer_entradas(j):
-    if pin1.is_touched():
+    if config.en_config(pin1):
         return
     a = button_a.was_pressed()
     b = button_b.was_pressed()

@@ -72,6 +72,14 @@ Varios micro:bits trabajan en conjunto como un único contador en base N (config
 
 ---
 
+### mbQbell — El juego CHSH: clásico contra cuántico
+
+→ [Documentación completa](mbQbell/README.md)
+
+Cinco micro:bits por grupo: un árbitro y dos equipos que juegan el mismo juego a la vez. El árbitro les manda un bit a cada jugador, y el equipo gana si `x AND y == a XOR b`. El equipo clásico elige su bit con los botones y no puede pasar del 75 %. El equipo cuántico elige con los botones el ángulo con que mide un par de qubits entrelazados (simulado), y si descubre la estrategia llega al 85 %. Es la desigualdad de Bell hecha juego, y la discusión de cierre es dónde está la trampa de la simulación.
+
+---
+
 ### mbSnake — Juego colaborativo
 
 → [Documentación completa](mbSnake/README.md)
@@ -120,6 +128,7 @@ Colaboradores/as iniciales, por orden alfabético:
 | Alarcón Lasagno, Ramiro                                                                                          | Doc, SW                        |
 | Batlle, Leandro                                                                                                  | Doc, SW , idea original        |
 | Medel, Ricardo                                                                                                   | Licencias Doc, FLOSS, OSHW     |
+| Prakoso, Galih Laras | Inspiración para mbQbell (el juego CHSH como ángulos) |
 | Ruso, Tomate                                                                                         | mbSnake (autor original)       |
 | Yamamoto, Fujio  | Inspiración para el framework  |
 

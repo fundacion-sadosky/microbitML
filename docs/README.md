@@ -20,6 +20,7 @@ microbitML es completamente compatible con [micro:bit Classroom](https://classro
 | [mbClassquiz](actividades/mbclassquiz/README.md) | Integración con la plataforma ClassQuiz para quizzes interactivos | 1 concentrador + N estudiantes |
 | [mbContador](actividades/mbcontador/README.md) | Contador distribuido en base N — práctica de sistemas de numeración | 2 a 26 (uno por dígito) |
 | [mbPerceptron](actividades/mbperceptron/README.md) | Perceptrón distribuido — introducción a Machine Learning | 3 (roles A, B, Z) |
+| [mbQbell](actividades/mbqbell/README.md) | El juego CHSH: equipo clásico contra equipo cuántico simulado, 75 % contra 85 % | 5 por grupo (árbitro + 2 equipos de 2) |
 | [mbSnake](actividades/mbsnake/README.md) | Juego de la viborita en la matriz de LEDs 5×5 | 2 |
 
 ---

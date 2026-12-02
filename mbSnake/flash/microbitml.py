@@ -1,4 +1,4 @@
-from microbit import display, sleep
+from microbit import display, sleep, running_time
 import radio
 import machine
 class Message:
@@ -177,25 +177,45 @@ class ConfigManager:
         rango = self.grupos_max - self.grupos_min + 1
         self.config['grupo'] = ((g - self.grupos_min + 1) % rango) + self.grupos_min
         return self.config['grupo']
-    def config_rg(self, p1, ba, bb, cb=None):
-        if not p1.is_touched():
+    def en_config(self, p1):
+        p1.set_pull(p1.PULL_UP)
+        return p1.read_digital() == 0
+    def config_rg(self, p1, ba, bb, cb=None, ms=700, rebote=100):
+        if not self.en_config(p1):
             return False
-        sleep(200)
+        ba.was_pressed()
+        bb.was_pressed()
         changed = False
-        while p1.is_touched():
+        desde = running_time()
+        alto = None
+        visto = None
+        while True:
+            ahora = running_time()
+            if self.en_config(p1):
+                alto = None
+            elif alto is None:
+                alto = ahora
+            elif ahora - alto >= rebote:
+                break
             if ba.was_pressed():
                 self.next_role()
-                self.save()
                 changed = True
+                desde = ahora
                 if cb: cb()
-                while ba.is_pressed(): sleep(50)
             if bb.was_pressed():
                 self.next_group()
-                self.save()
                 changed = True
+                desde = ahora - ms
                 if cb: cb()
-                while bb.is_pressed(): sleep(50)
-            sleep(50)
+            if (ahora - desde) // ms % 2:
+                texto = str(self.config['grupo'])
+            else:
+                texto = str(self.config['role'])
+            if texto != visto:
+                display.show(texto, wait=False)
+                visto = texto
+            sleep(20)
         display.clear()
-        sleep(200)
+        if changed:
+            self.save()
         return changed
