@@ -26,6 +26,8 @@ El framework fue diseñado para que el docente que crea o aplica una actividad, 
 
 Las actividades incluidas en este repositorio son **demostraciones de referencia**. Su propósito es doble: que los docentes las usen directamente en clase, y que sirvan como punto de partida —o material para diseccionar y discutir— al momento de diseñar actividades propias con el framework microbitML.
 
+¿Querés crear la tuya? El repo trae una *skill* para Claude Code que guía el diseño, la prueba y la documentación de una actividad nueva: ver [Creando actividades con Claude](docs/actividades/creando%20actividades%20con%20Claude.md).
+
 ---
 
 ### mbClassquiz — Votaciones interactivas con ClassQuiz.de 
@@ -85,6 +87,14 @@ Cinco micro:bits por grupo: un árbitro y dos equipos que juegan el mismo juego 
 → [Documentación completa](mbSnake/README.md)
 
 Clásico juego de la viborita en la matriz LED 5×5, escrito en Python para micro:bit por el estudiante Tomate Ruso. Ejemplo de uso del framework con 2 dispositivos en modo adversario: la manzana cambia de lugar cuando el adversario sacude su micro:bit (como si sacudiera el manzano)
+
+---
+
+### mbTele — Una tele de tubo repartida en el aula
+
+→ [Documentación completa](mbTele/README.md)
+
+Un micro:bit es la emisora y todos los demás son teles: la emisora elige con los botones qué imagen sale al aire, y las teles del mismo grupo (el canal) la muestran diez segundos antes de volver a su estática. Sirve para conversar sobre direccionamiento, sobre validar lo que llega por radio y sobre los choques de formato entre una imagen y un mensaje.
 
 ---
 

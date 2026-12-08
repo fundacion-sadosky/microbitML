@@ -26,6 +26,8 @@ The framework was designed so that the teacher who creates or applies an activit
 
 The activities included in this repository are **reference demonstrations**. Their purpose is twofold: for teachers to use them directly in class, and to serve as a starting point — or material to dissect and discuss — when designing custom activities with the microbitML framework.
 
+Want to create your own? The repo includes a Claude Code *skill* that guides the design, testing and documentation of a new activity: see [Creating activities with Claude](docs/actividades/creando%20actividades%20con%20Claude.en.md).
+
 ---
 
 ### mbClassquiz — Interactive voting with ClassQuiz.de
@@ -85,6 +87,14 @@ Five micro:bits per group: a referee and two teams playing the same game at once
 → [Full documentation](mbSnake/README.en.md)
 
 Classic snake game on the 5×5 LED matrix, written in Python for micro:bit by student Tomate Ruso. Example of using the framework with 2 devices in adversary mode: the apple moves when the adversary shakes their micro:bit (as if shaking the apple tree).
+
+---
+
+### mbTele — A tube TV spread across the classroom
+
+→ [Full documentation](mbTele/README.en.md)
+
+One micro:bit is the station and all the others are TVs: the station chooses with its buttons which image goes on air, and the TVs in the same group (the channel) show it for ten seconds before going back to their static. It opens conversations about addressing, about validating what arrives by radio, and about format clashes between an image and a message.
 
 ---
 

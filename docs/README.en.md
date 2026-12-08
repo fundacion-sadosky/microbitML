@@ -22,6 +22,7 @@ microbitML is fully compatible with [micro:bit Classroom](https://classroom.micr
 | [mbPerceptron](actividades/mbperceptron/README.md) | Distributed perceptron — introduction to Machine Learning | 3 (roles A, B, Z) |
 | [mbQbell](actividades/mbqbell/README.md) | The CHSH game: classical team versus simulated quantum team, 75 % versus 85 % | 5 per group (referee + 2 teams of 2) |
 | [mbSnake](actividades/mbsnake/README.md) | Snake game on the 5×5 LED matrix | 2 |
+| [mbTele](actividades/mbtele/README.md) | A tube TV spread across the classroom: one station and many TVs by radio | 1 station + N TVs |
 
 ---
 
