@@ -1,4 +1,6 @@
 .idea/
+**/flash
+**/banco
 
 # mac mistery files
 **/._*
